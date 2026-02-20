@@ -4,6 +4,7 @@ from __future__ import annotations as _annotations
 
 import dataclasses as _dataclasses
 import re
+import warnings
 from dataclasses import fields
 from functools import lru_cache
 from importlib.metadata import version
@@ -690,8 +691,23 @@ class FtpUrl(AnyUrl):
     _constraints = UrlConstraints(allowed_schemes=['ftp'])
 
 
+def _emit_dsn_deprecation_warning(cls_name: str) -> None:
+    """Emit a deprecation warning for DSN types that are moving to pydantic-extra-types."""
+    warnings.warn(
+        f'`pydantic.networks.{cls_name}` is deprecated. '
+        f'Use `pydantic_extra_types.dsn_types.{cls_name}` instead. '
+        f'Install with: `pip install pydantic-extra-types`. '
+        f'See https://github.com/pydantic/pydantic/issues/9071 for details.',
+        DeprecationWarning,
+        stacklevel=3,
+    )
+
+
 class PostgresDsn(_BaseMultiHostUrl):
     """A type that will accept any Postgres DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.PostgresDsn` instead.
 
     * User info required
     * TLD not required
@@ -765,6 +781,10 @@ class PostgresDsn(_BaseMultiHostUrl):
         ],
     )
 
+    def __init__(self, url: str | _CoreMultiHostUrl | _BaseMultiHostUrl) -> None:
+        _emit_dsn_deprecation_warning('PostgresDsn')
+        super().__init__(url)
+
     @property
     def host(self) -> str:
         """The required URL host."""
@@ -788,6 +808,10 @@ class CockroachDsn(AnyUrl):
         ],
     )
 
+    def __init__(self, url: str | _CoreUrl | _BaseUrl) -> None:
+        _emit_dsn_deprecation_warning('CockroachDsn')
+        super().__init__(url)
+
     @property
     def host(self) -> str:
         """The required URL host."""
@@ -797,6 +821,9 @@ class CockroachDsn(AnyUrl):
 class AmqpDsn(AnyUrl):
     """A type that will accept any AMQP DSN.
 
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.AmqpDsn` instead.
+
     * User info required
     * TLD not required
     * Host not required
@@ -804,9 +831,16 @@ class AmqpDsn(AnyUrl):
 
     _constraints = UrlConstraints(allowed_schemes=['amqp', 'amqps'])
 
+    def __init__(self, url: str | _CoreUrl | _BaseUrl) -> None:
+        _emit_dsn_deprecation_warning('AmqpDsn')
+        super().__init__(url)
+
 
 class RedisDsn(AnyUrl):
     """A type that will accept any Redis DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.RedisDsn` instead.
 
     * User info required
     * TLD not required
@@ -821,6 +855,10 @@ class RedisDsn(AnyUrl):
         host_required=True,
     )
 
+    def __init__(self, url: str | _CoreUrl | _BaseUrl) -> None:
+        _emit_dsn_deprecation_warning('RedisDsn')
+        super().__init__(url)
+
     @property
     def host(self) -> str:
         """The required URL host."""
@@ -829,6 +867,9 @@ class RedisDsn(AnyUrl):
 
 class MongoDsn(_BaseMultiHostUrl):
     """A type that will accept any MongoDB DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.MongoDsn` instead.
 
     * User info not required
     * Database name not required
@@ -855,9 +896,16 @@ class MongoDsn(_BaseMultiHostUrl):
 
     _constraints = UrlConstraints(allowed_schemes=['mongodb', 'mongodb+srv'], default_port=27017)
 
+    def __init__(self, url: str | _CoreMultiHostUrl | _BaseMultiHostUrl) -> None:
+        _emit_dsn_deprecation_warning('MongoDsn')
+        super().__init__(url)
+
 
 class KafkaDsn(AnyUrl):
     """A type that will accept any Kafka DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.KafkaDsn` instead.
 
     * User info required
     * TLD not required
@@ -866,9 +914,16 @@ class KafkaDsn(AnyUrl):
 
     _constraints = UrlConstraints(allowed_schemes=['kafka'], default_host='localhost', default_port=9092)
 
+    def __init__(self, url: str | _CoreUrl | _BaseUrl) -> None:
+        _emit_dsn_deprecation_warning('KafkaDsn')
+        super().__init__(url)
+
 
 class NatsDsn(_BaseMultiHostUrl):
     """A type that will accept any NATS DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.NatsDsn` instead.
 
     NATS is a connective technology built for the ever increasingly hyper-connected world.
     It is a single technology that enables applications to securely communicate across
@@ -880,9 +935,16 @@ class NatsDsn(_BaseMultiHostUrl):
         allowed_schemes=['nats', 'tls', 'ws', 'wss'], default_host='localhost', default_port=4222
     )
 
+    def __init__(self, url: str | _CoreMultiHostUrl | _BaseMultiHostUrl) -> None:
+        _emit_dsn_deprecation_warning('NatsDsn')
+        super().__init__(url)
+
 
 class MySQLDsn(AnyUrl):
     """A type that will accept any MySQL DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.MySQLDsn` instead.
 
     * User info required
     * TLD not required
@@ -904,9 +966,16 @@ class MySQLDsn(AnyUrl):
         host_required=True,
     )
 
+    def __init__(self, url: str | _CoreUrl | _BaseUrl) -> None:
+        _emit_dsn_deprecation_warning('MySQLDsn')
+        super().__init__(url)
+
 
 class MariaDBDsn(AnyUrl):
     """A type that will accept any MariaDB DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.MariaDBDsn` instead.
 
     * User info required
     * TLD not required
@@ -918,9 +987,16 @@ class MariaDBDsn(AnyUrl):
         default_port=3306,
     )
 
+    def __init__(self, url: str | _CoreUrl | _BaseUrl) -> None:
+        _emit_dsn_deprecation_warning('MariaDBDsn')
+        super().__init__(url)
+
 
 class ClickHouseDsn(AnyUrl):
     """A type that will accept any ClickHouse DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.ClickHouseDsn` instead.
 
     * User info required
     * TLD not required
@@ -940,9 +1016,16 @@ class ClickHouseDsn(AnyUrl):
         default_port=9000,
     )
 
+    def __init__(self, url: str | _CoreUrl | _BaseUrl) -> None:
+        _emit_dsn_deprecation_warning('ClickHouseDsn')
+        super().__init__(url)
+
 
 class SnowflakeDsn(AnyUrl):
     """A type that will accept any Snowflake DSN.
+
+    .. deprecated::
+        Use `pydantic_extra_types.dsn_types.SnowflakeDsn` instead.
 
     * User info required
     * TLD not required
@@ -953,6 +1036,10 @@ class SnowflakeDsn(AnyUrl):
         allowed_schemes=['snowflake'],
         host_required=True,
     )
+
+    def __init__(self, url: str | _CoreUrl | _BaseUrl) -> None:
+        _emit_dsn_deprecation_warning('SnowflakeDsn')
+        super().__init__(url)
 
     @property
     def host(self) -> str:
